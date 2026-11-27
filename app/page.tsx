@@ -7,8 +7,33 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Calendar, Filter, SortAsc, SortDesc, Mail, GraduationCap, Download } from "lucide-react"
 
-// Sample data - replace with your actual content
-const publications = [
+type Publication = {
+  id: number
+  title: string
+  journal: string
+  year: number
+  topics: string[]
+  date: string
+  authors: string
+  abstract: string
+  links?: { label: string; href: string }[]
+}
+
+const publications: Publication[] = [
+  {
+    id: 10,
+    title: "Revenge of Monosemanticity: Neuron Specialization as a New Form of Feature Learning in MLPs",
+    journal: "arXiv preprint arXiv:2608.24007",
+    year: 2026,
+    topics: ["Feature Learning", "Monosemanticity", "Neural networks"],
+    date: "2026-08-25",
+    authors: "Amirhesam Abedsoltan, Enric Boix-Adsera, Fivos Kalogiannis, Mikhail Belkin",
+    abstract: "In regression on clustered data, MLPs learn neurons that specialize in features for particular clusters. Many of these neurons activate mainly within their corresponding cluster, exhibiting monosemanticity. This produces multiple local representations and gives MLPs a provable data-efficiency advantage over methods that learn a single global representation.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2608.24007" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2608.24007" },
+    ],
+  },
   {
     id: 1,
     title: "Fast training of large kernel models with delayed projections",
@@ -459,6 +484,21 @@ export default function HomePage() {
                         </div>
                         <p className="text-xs font-medium text-primary">{pub.journal}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{pub.abstract}</p>
+                        {pub.links && (
+                          <div className="flex flex-wrap gap-4 text-sm">
+                            {pub.links.map((link) => (
+                              <a
+                                key={link.href}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-primary hover:underline"
+                              >
+                                {link.label}
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
