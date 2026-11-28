@@ -126,6 +126,8 @@
 }
 
 /* Personal site */
+.draft-banner { background: #edf3fd; color: #24436f; padding: 10px 20px; font-size: 14px; text-align: center; border-bottom: 1px solid #d3dff1; }
+.draft-banner a { margin-left: 8px; text-decoration: underline; text-underline-offset: 3px; }
 html { scroll-behavior: smooth; scroll-padding-top: 118px; }
 body { font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 ::selection { background: #dce8fa; color: #182a43; }
