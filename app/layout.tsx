@@ -5,9 +5,16 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  metadataBase: new URL('https://ahabedsoltan.github.io'),
+  title: { default: 'Amirhesam Abedsoltan | Machine Learning Research', template: '%s | Amirhesam Abedsoltan' },
+  description: 'PhD candidate at UC San Diego studying mechanistic interpretability, post-training, feature learning, and generalization in neural networks and language models.',
+  openGraph: {
+    title: 'Amirhesam Abedsoltan | Machine Learning Research',
+    description: 'Understanding how neural networks learn, generalize, and behave. Research at UC San Diego.',
+    url: 'https://ahabedsoltan.github.io',
+    type: 'website',
+    images: [{ url: '/profile.jpg', alt: 'Amirhesam Abedsoltan' }],
+  },
 }
 
 export default function RootLayout({
