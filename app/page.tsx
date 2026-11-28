@@ -181,6 +181,13 @@ const publications: Publication[] = [
 
 const newsItems = [
   {
+    id: 4,
+    title: "Our new preprint, “Revenge of Monosemanticity,” is available on arXiv.",
+    date: "August 2026",
+    description: "We show that MLP neurons specialize in features for individual data clusters, explaining how monosemanticity can emerge during training and provide a provable advantage in data efficiency.",
+    url: "https://arxiv.org/abs/2608.24007",
+  },
+  {
     id: 1,
     title: "Our paper, “Fast Training of Large Kernel Models with Delayed Projections.” was spotlighted at NeurIPS.",
     date: "September 2025",
@@ -383,7 +390,11 @@ export default function HomePage() {
                     <div className="flex-1 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
                         <h3 className="text-base font-semibold text-foreground text-balance leading-tight sm:leading-normal">
-                          {item.title}
+                          {item.url ? (
+                            <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+                              {item.title}
+                            </a>
+                          ) : item.title}
                         </h3>
                         <Badge variant="secondary" className="text-xs whitespace-nowrap self-start">
                           {item.date}
